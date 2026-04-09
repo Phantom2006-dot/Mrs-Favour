@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAVOUR - Neon Flyer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #ff3131;
+            --orange: #ff914d;
+            --yellow: #ffde59;
+            --green: #00bf63;
+            --blue: #5271ff;
+            --indigo: #38b6ff;
+            --purple: #8c52ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Dancing Script', cursive;
+            padding: 20px;
+        }
+
+        .canvas {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            aspect-ratio: 10 / 7;
+            background: radial-gradient(circle at center, #0d0d2b 0%, #000 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 100px rgba(140, 82, 255, 0.3);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Space Stars with depth */
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--d) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Animated Wavelength Spectrum */
+        .wavelength-container {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            transform: rotate(-30deg);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .wave-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--red), 
+                var(--orange), 
+                var(--yellow), 
+                var(--green), 
+                var(--blue), 
+                var(--purple), 
+                transparent);
+            filter: blur(1px);
+            opacity: 0.4;
+            animation: moveWaves 12s linear infinite;
+        }
+
+        @keyframes moveWaves {
+            0% { transform: translateY(-800px); }
+            100% { transform: translateY(800px); }
+        }
+
+        /* Neon Brides (Glowing Spheres) */
+        .bride {
+            position: absolute;
+            width: clamp(100px, 20vw, 200px);
+            height: clamp(100px, 20vw, 200px);
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.6;
+            z-index: 2;
+            animation: floatBride 15s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatBride {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 100px) scale(1.2); }
+        }
+
+        /* Main Text FAVOUR */
+        .favour {
+            font-size: clamp(60px, 15vw, 220px);
+            color: #fff;
+            font-style: italic;
+            z-index: 10;
+            text-align: center;
+            cursor: default;
+            user-select: none;
+            font-family: 'Alex Brush', cursive;
+            letter-spacing: clamp(2px, 1vw, 5px);
+            transform: skewX(-5deg);
+            animation: neonGlow 4s infinite alternate;
+            line-height: 1.2;
+            padding: 0 20px;
+        }
+
+        @keyframes neonGlow {
+            0% {
+                text-shadow: 
+                    0 0 10px #fff,
+                    0 0 20px #fff,
+                    0 0 40px var(--purple),
+                    0 0 80px var(--purple),
+                    0 0 120px var(--purple);
+            }
+            50% {
+                text-shadow: 
+                    0 0 10px #fff,
+                    0 0 30px #fff,
+                    0 0 50px var(--red),
+                    0 0 90px var(--red),
+                    0 0 130px var(--red);
+            }
+            100% {
+                text-shadow: 
+                    0 0 10px #fff,
+                    0 0 20px #fff,
+                    0 0 40px var(--blue),
+                    0 0 80px var(--blue),
+                    0 0 120px var(--blue);
+            }
+        }
+
+        /* Beautiful Rules (Decorative Geometric Lines) */
+        .rule {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            z-index: 5;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .rule-h-top {
+            width: 85%;
+            height: 1px;
+            top: 20%;
+            left: 7.5%;
+        }
+
+        .rule-h-bottom {
+            width: 85%;
+            height: 1px;
+            bottom: 20%;
+            left: 7.5%;
+        }
+
+        .rule-v-left {
+            width: 1px;
+            height: 60%;
+            top: 20%;
+            left: 10%;
+        }
+
+        .rule-v-right {
+            width: 1px;
+            height: 60%;
+            top: 20%;
+            right: 10%;
+        }
+
+        .rule-circle {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            z-index: 4;
+            animation: rotateRule 30s linear infinite;
+        }
+
+        @keyframes rotateRule {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Shining Light Effect */
+        .shine {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 45%, rgba(255,255,255,0.1) 50%, transparent 55%);
+            background-size: 200% 200%;
+            z-index: 11;
+            pointer-events: none;
+            animation: shineMove 6s infinite;
+        }
+
+        @keyframes shineMove {
+            0% { background-position: -200% -200%; }
+            100% { background-position: 200% 200%; }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .canvas {
+                max-width: 100%;
+            }
+
+            .favour {
+                transform: skewX(-3deg);
+            }
+
+            .rule-circle {
+                display: none;
+            }
+
+            @keyframes floatBride {
+                0% { transform: translate(0, 0) scale(1); }
+                100% { transform: translate(50px, 50px) scale(1.1); }
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+
+            .favour {
+                transform: skewX(-2deg);
+            }
+
+            .rule {
+                display: none;
+            }
+
+            .wavelength-container {
+                opacity: 0.5;
+            }
+
+            @keyframes floatBride {
+                0% { transform: translate(0, 0) scale(1); }
+                100% { transform: translate(30px, 30px) scale(1.05); }
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="canvas" id="canvas">
+        <div class="shine"></div>
+        <!-- Stars -->
+        <div id="stars"></div>
+
+        <!-- Wavelengths -->
+        <div class="wavelength-container" id="waves"></div>
+
+        <!-- Neon Brides -->
+        <div class="bride" style="background: var(--red); top: 5%; left: 5%; animation-delay: 0s;"></div>
+        <div class="bride" style="background: var(--purple); bottom: 5%; right: 5%; animation-delay: -2s;"></div>
+        <div class="bride" style="background: var(--blue); top: 10%; right: 10%; animation-delay: -4s;"></div>
+        <div class="bride" style="background: var(--green); bottom: 10%; left: 10%; animation-delay: -6s;"></div>
+
+        <!-- Rules -->
+        <div class="rule rule-h-top"></div>
+        <div class="rule rule-h-bottom"></div>
+        <div class="rule rule-v-left"></div>
+        <div class="rule rule-v-right"></div>
+        
+        <div class="rule-circle" style="width: 500px; height: 500px;"></div>
+        <div class="rule-circle" style="width: 600px; height: 600px; border-style: dashed; animation-direction: reverse;"></div>
+
+        <div class="favour">FAVOUR</div>
+    </div>
+
+    <script>
+        // Generate stars
+        const stars = document.getElementById('stars');
+        const canvas = document.getElementById('canvas');
+        const starCount = window.innerWidth < 768 ? 100 : 200;
+
+        for (let i = 0; i < starCount; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            const size = Math.random() * 2 + 0.5;
+            s.style.width = size + 'px';
+            s.style.height = size + 'px';
+            s.style.left = Math.random() * 100 + '%';
+            s.style.top = Math.random() * 100 + '%';
+            s.style.setProperty('--d', (Math.random() * 4 + 2) + 's');
+            stars.appendChild(s);
+        }
+
+        // Generate wavelength lines
+        const waves = document.getElementById('waves');
+        const waveCount = window.innerWidth < 768 ? 12 : 20;
+
+        for (let i = 0; i < waveCount; i++) {
+            const w = document.createElement('div');
+            w.className = 'wave-line';
+            w.style.top = (i * (100 / waveCount)) + '%';
+            w.style.animationDelay = (i * 0.6) + 's';
+            waves.appendChild(w);
+        }
+
+        // Handle responsive adjustments on resize
+        window.addEventListener('resize', () => {
+            // Update star count if needed
+            const newStarCount = window.innerWidth < 768 ? 100 : 200;
+            const currentStarCount = stars.querySelectorAll('.star').length;
+            
+            if (newStarCount !== currentStarCount) {
+                stars.innerHTML = '';
+                for (let i = 0; i < newStarCount; i++) {
+                    const s = document.createElement('div');
+                    s.className = 'star';
+                    const size = Math.random() * 2 + 0.5;
+                    s.style.width = size + 'px';
+                    s.style.height = size + 'px';
+                    s.style.left = Math.random() * 100 + '%';
+                    s.style.top = Math.random() * 100 + '%';
+                    s.style.setProperty('--d', (Math.random() * 4 + 2) + 's');
+                    stars.appendChild(s);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
